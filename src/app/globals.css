@@ -164,3 +164,70 @@ body {
     width: 100%;
   }
 }
+
+/* ---- Holiday season (src/components/festive-season.tsx) ---- */
+.festive-garland {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 70;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    hsl(354 70% 50%) 0 24px,
+    hsl(45 90% 60%) 24px 30px,
+    hsl(145 55% 36%) 30px 54px,
+    hsl(45 90% 60%) 54px 60px
+  );
+  opacity: 0.85;
+}
+
+.festive-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.festive-flake {
+  position: absolute;
+  top: -24px;
+  color: hsl(205 70% 72%); /* soft icy blue, visible on the white theme */
+  user-select: none;
+  will-change: transform;
+  animation-name: festive-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+html:not(.light) .festive-flake {
+  color: hsl(0 0% 100%);
+}
+
+@keyframes festive-fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--festive-drift, 0px), 105vh, 0) rotate(200deg); }
+}
+
+.festive-greeting {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--surface) / 0.92);
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  box-shadow: 0 6px 20px -8px hsl(354 70% 40% / 0.35);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snow { display: none; }
+}
